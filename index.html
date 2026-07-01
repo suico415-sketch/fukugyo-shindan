@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>副業タイプ診断｜あなたに向いている副業がAIで3分でわかる</title>
+<meta property="og:title" content="副業タイプ診断｜あなたに向いている副業がAIで3分でわかる">
+<meta property="og:description" content="5つの質問に答えるだけで、あなたに向いている副業タイプをAIが無料診断します。">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --purple:#7c3aed; --purple2:#a855f7; --gold:#f59e0b; --text:#1e1040; --muted:#6d28d9; --light:#faf5ff; }
+body { font-family:'Hiragino Sans','Yu Gothic UI',sans-serif; color:var(--text); line-height:1.6; overflow-x:hidden; background:var(--light); min-height:100vh; }
+.wrap { max-width:560px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+.hero { background:linear-gradient(135deg,#0d0028 0%,#1e0050 50%,#0d0028 100%); color:white; text-align:center; padding:56px 24px 64px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 40%,rgba(124,58,237,.4) 0%,transparent 55%),radial-gradient(ellipse at 75% 60%,rgba(245,158,11,.2) 0%,transparent 50%); }
+.badge { display:inline-block; background:rgba(124,58,237,.2); border:1px solid rgba(168,85,247,.6); color:#d8b4fe; padding:6px 20px; border-radius:20px; font-size:13px; font-weight:700; margin-bottom:20px; position:relative; }
+.hero h1 { font-size:clamp(24px,6vw,34px); font-weight:900; line-height:1.4; margin-bottom:16px; position:relative; }
+.hero h1 span { color:var(--gold); }
+.hero p { font-size:14px; color:rgba(255,255,255,.75); margin-bottom:28px; position:relative; }
+.start-btn { display:inline-block; background:linear-gradient(135deg,var(--purple),var(--purple2)); color:white; font-size:17px; font-weight:800; padding:16px 44px; border-radius:50px; border:none; cursor:pointer; box-shadow:0 8px 28px rgba(124,58,237,.5); position:relative; transition:transform .2s; }
+.start-btn:hover { transform:translateY(-2px); }
+
+.quiz { flex:1; padding:32px 24px; display:none; }
+.quiz.active { display:block; }
+.progress-bar { background:#e9d5ff; border-radius:10px; height:8px; overflow:hidden; margin-bottom:28px; }
+.progress-fill { background:linear-gradient(90deg,var(--purple),var(--gold)); height:100%; border-radius:10px; transition:width .3s; }
+.qnum { font-size:13px; color:var(--muted); font-weight:700; margin-bottom:8px; }
+.qtext { font-size:19px; font-weight:800; margin-bottom:24px; }
+.choices { display:flex; flex-direction:column; gap:12px; }
+.choice { background:white; border:2px solid #e9d5ff; border-radius:16px; padding:16px 20px; font-size:15px; font-weight:600; text-align:left; cursor:pointer; transition:.15s; }
+.choice:hover { border-color:var(--purple); background:#faf5ff; }
+.choice:active { transform:scale(.98); }
+
+.result { padding:40px 24px; display:none; text-align:center; }
+.result.active { display:block; }
+.remoji { font-size:56px; margin-bottom:12px; }
+.rtag { display:inline-block; background:linear-gradient(135deg,var(--purple),var(--purple2)); color:white; font-size:13px; font-weight:700; padding:5px 16px; border-radius:20px; margin-bottom:14px; }
+.rtitle { font-size:24px; font-weight:900; margin-bottom:16px; }
+.rdesc { font-size:14px; color:var(--muted); margin-bottom:28px; text-align:left; background:white; padding:20px; border-radius:16px; border-left:4px solid var(--purple); }
+.steps-box { text-align:left; background:white; border-radius:16px; padding:20px 20px 8px; margin-bottom:28px; }
+.steps-box h3 { font-size:14px; margin-bottom:14px; color:var(--purple); }
+.step-item { display:flex; gap:10px; font-size:13.5px; margin-bottom:14px; }
+.step-num { flex-shrink:0; width:24px; height:24px; background:var(--gold); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+.cta-box { background:linear-gradient(135deg,#0d0028,#1e0050); border-radius:20px; padding:28px 20px; margin-bottom:16px; }
+.cta-box p { color:rgba(255,255,255,.8); font-size:13px; margin-bottom:16px; }
+.lb { display:inline-flex; align-items:center; gap:8px; background:#06c755; color:white; font-size:16px; font-weight:700; padding:15px 36px; border-radius:50px; text-decoration:none; box-shadow:0 6px 24px rgba(6,199,85,.5); }
+.share-btn { display:inline-flex; align-items:center; gap:8px; background:#000; color:white; font-size:14px; font-weight:700; padding:12px 28px; border-radius:50px; text-decoration:none; margin-top:4px; }
+.retry { display:block; margin:20px auto 0; background:none; border:none; color:var(--muted); font-size:13px; text-decoration:underline; cursor:pointer; }
+footer { text-align:center; padding:20px; font-size:12px; color:#a78bfa; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero" id="startScreen">
+    <div style="position:relative">
+      <div class="badge">🔮 無料・3分・登録不要</div>
+      <h1>あなたに向いている<span>副業タイプ</span>、AIで診断してみませんか？</h1>
+      <p>5つの質問に答えるだけ。スキル・時間・元手から、今のあなたに合った副業をAIが診断します。</p>
+      <button class="start-btn" onclick="startQuiz()">無料で診断をはじめる →</button>
+    </div>
+  </section>
+
+  <section class="quiz" id="quizScreen">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="qnum" id="qnum">Q1 / 5</div>
+    <div class="qtext" id="qtext"></div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <section class="result" id="resultScreen">
+    <div class="remoji" id="remoji"></div>
+    <div class="rtag">あなたの診断結果</div>
+    <div class="rtitle" id="rtitle"></div>
+    <div class="rdesc" id="rdesc"></div>
+    <div class="steps-box">
+      <h3>今すぐできる最初の3ステップ</h3>
+      <div id="rsteps"></div>
+    </div>
+    <div class="cta-box">
+      <p>この結果をもとに、AIがあなた専用の「3ヶ月収益化ロードマップ」を無料で作成します。</p>
+      <a href="https://line.me/R/ti/p/%40015gpnep" class="lb" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで無料ロードマップを受け取る
+      </a>
+    </div>
+    <a href="#" id="shareBtn" class="share-btn" target="_blank">𝕏 診断結果をシェアする</a>
+    <button class="retry" onclick="location.reload()">もう一度診断する</button>
+  </section>
+
+  <footer>© 2026 副業AI診断 — FukugyoAIシリーズ</footer>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "副業に使える時間は、どのくらいですか？",
+    choices: [
+      { t: "1日15分くらい、スキマ時間だけ", s: { A: 2 } },
+      { t: "週に数時間、コツコツ型がいい", s: { A: 1, B: 1 } },
+      { t: "週10時間以上、がっつり取り組める", s: { C: 1, D: 1, E: 1 } },
+      { t: "波はあるが月20時間以上まとめて", s: { D: 2 } },
+    ]
+  },
+  {
+    q: "自分の得意なことは何ですか？",
+    choices: [
+      { t: "文章を書くのが好き・得意", s: { B: 2 } },
+      { t: "人と話す・発信するのが好き", s: { B: 1, D: 1 } },
+      { t: "細かい作業やリサーチが得意", s: { A: 2, C: 1 } },
+      { t: "パソコンやツール操作が得意", s: { E: 2 } },
+    ]
+  },
+  {
+    q: "副業にかけられる元手（初期費用）は？",
+    choices: [
+      { t: "0円でスタートしたい", s: { A: 2, B: 1 } },
+      { t: "数千円〜1万円くらいなら", s: { C: 1, D: 1 } },
+      { t: "こだわらない、スキルに投資したい", s: { D: 1, E: 1 } },
+      { t: "できるだけ抑えたい", s: { A: 1, C: 1 } },
+    ]
+  },
+  {
+    q: "収益が出るまでの期間は、どれくらいを想定していますか？",
+    choices: [
+      { t: "すぐに欲しい（即金性重視）", s: { A: 2, C: 1 } },
+      { t: "3ヶ月以内には形にしたい", s: { B: 1, C: 1 } },
+      { t: "じっくり半年〜1年でも良い", s: { B: 2, D: 1, E: 1 } },
+      { t: "まずは小さく試してみたい", s: { A: 1, D: 1 } },
+    ]
+  },
+  {
+    q: "ChatGPTなどのAIツールを使うことに抵抗はありますか？",
+    choices: [
+      { t: "むしろ積極的に使いたい", s: { E: 2 } },
+      { t: "使えるなら使ってみたい", s: { E: 1, B: 1 } },
+      { t: "あまり使ったことがない", s: { A: 1, C: 1 } },
+      { t: "手を動かして作る方が好き", s: { D: 2 } },
+    ]
+  },
+];
+
+const results = {
+  A: {
+    emoji: "🕐",
+    title: "スキマ時間コツコツ型",
+    desc: "アンケート回答・ポイ活・データ入力など、特別なスキルがなくてもスキマ時間で少しずつ積み上げるタイプ。今日から始められる手軽さが強みです。",
+    steps: ["ポイントサイトに1つ登録してみる", "1日15分でできる案件を1つ試す", "1週間続けて自分のペースを掴む"]
+  },
+  B: {
+    emoji: "✍️",
+    title: "スキル発信型",
+    desc: "文章や発信が得意なあなたは、note・ブログ・SNSでの情報発信×収益化が向いています。積み上げるほど資産になる中長期型の副業です。",
+    steps: ["得意なテーマを1つ決めてnoteアカウントを作る", "週1本、経験ベースの記事を書いてみる", "SNSで発信して反応を見る"]
+  },
+  C: {
+    emoji: "📦",
+    title: "せどり・物販型",
+    desc: "リサーチや値付けの感覚があるあなたは、メルカリせどり・仕入れ販売が向いています。少額から始められ、数字で成果が見える即金性の高い副業です。",
+    steps: ["メルカリで身の回りの不要品を売ってみる", "売れ筋ジャンルを1つリサーチする", "仕入れ→出品の1サイクルを回してみる"]
+  },
+  D: {
+    emoji: "🎨",
+    title: "クリエイティブ型",
+    desc: "手を動かして作るのが得意なあなたは、動画編集・デザイン・イラストなどのクリエイティブ副業が向いています。スキルが積み上がるほど単価が上がるタイプです。",
+    steps: ["無料ツールで作品を1つ作ってみる", "クラウドソーシングで初心者向け案件を探す", "簡単なポートフォリオを1つ作る"]
+  },
+  E: {
+    emoji: "🤖",
+    title: "AI活用・自動化型",
+    desc: "AIツールに抵抗がないあなたは、ChatGPT等を使ったライティング・業務代行・自動化ツール制作が向いています。今もっとも伸びている分野です。",
+    steps: ["ChatGPTで得意分野の記事を1本書いてみる", "AI活用系のクラウドソーシング案件を探す", "自動化できそうな単純作業を1つ見つける"]
+  },
+};
+
+let current = 0;
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+function startQuiz() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("quizScreen").classList.add("active");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("progressFill").style.width = ((current) / questions.length * 100) + "%";
+  document.getElementById("qnum").textContent = `Q${current + 1} / ${questions.length}`;
+  document.getElementById("qtext").textContent = q.q;
+  const choicesEl = document.getElementById("choices");
+  choicesEl.innerHTML = "";
+  q.choices.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = c.t;
+    btn.onclick = () => selectChoice(c);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function selectChoice(choice) {
+  Object.keys(choice.s).forEach(k => scores[k] += choice.s[k]);
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("quizScreen").classList.remove("active");
+  const top = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+  const r = results[top];
+  document.getElementById("remoji").textContent = r.emoji;
+  document.getElementById("rtitle").textContent = r.title;
+  document.getElementById("rdesc").textContent = r.desc;
+  const stepsEl = document.getElementById("rsteps");
+  stepsEl.innerHTML = "";
+  r.steps.forEach((s, i) => {
+    const div = document.createElement("div");
+    div.className = "step-item";
+    div.innerHTML = `<div class="step-num">${i + 1}</div><div>${s}</div>`;
+    stepsEl.appendChild(div);
+  });
+  const shareText = encodeURIComponent(`【副業タイプ診断】私は「${r.title}」でした！\n${r.desc}\n\nあなたも無料診断してみませんか？`);
+  document.getElementById("shareBtn").href = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(location.href)}`;
+  document.getElementById("resultScreen").classList.add("active");
+}
+</script>
+</body>
+</html>
