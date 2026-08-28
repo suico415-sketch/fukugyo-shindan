@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>運用ダッシュボード｜FANZA Affiliate OS</title>
+  <meta name="description" content="FANZA Affiliate OSの管理ダッシュボード。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0b0910">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="34" height="34"><span>FANZA <b>Affiliate OS</b></span></a>
+    <nav class="side-nav" aria-label="ダッシュボード">
+      <a class="active" href="#overview"><span>⌁</span>Overview</a>
+      <a href="#radar"><span>◇</span>Opportunity Radar</a>
+      <a href="#learning"><span>↗</span>KPI Learning</a>
+      <a href="#studio"><span>◉</span>Studio Lab</a>
+      <a href="#actions"><span>＋</span>Data Actions</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="system-state"><i></i>D1 CONNECTED</span>
+      <a href="/policy.html">Compliance</a>
+      <a href="/">公開ページ</a>
+    </div>
+  </aside>
+
+  <main class="dashboard">
+    <header class="dash-header" id="overview">
+      <div><p class="eyebrow"><span></span> COMMAND CENTER</p><h1>収益機会の現在地</h1></div>
+      <div class="header-actions"><span id="last-updated">同期中…</span><button class="icon-button" id="refresh" aria-label="再読み込み">↻</button></div>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <section class="metric-grid" aria-label="30日間の主要指標">
+      <article><span>IMPRESSIONS <small>30D</small></span><strong id="metric-impressions">—</strong><em>表示</em></article>
+      <article><span>CTR <small>30D</small></span><strong id="metric-ctr">—</strong><em id="metric-clicks">クリック —</em></article>
+      <article><span>CVR <small>30D</small></span><strong id="metric-cvr">—</strong><em id="metric-orders">注文 —</em></article>
+      <article class="accent"><span>EPC <small>30D</small></span><strong id="metric-epc">—</strong><em id="metric-revenue">報酬 —</em></article>
+    </section>
+
+    <section id="radar" class="panel radar-panel">
+      <div class="panel-heading"><div><span>OPPORTUNITY RADAR</span><h2>ニッチ優先順位</h2></div><p>信頼度補正済み / 30日実績</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>ニッチ</th><th>Score</th><th>判断</th><th>Clicks</th><th>Orders</th><th>EPC</th><th>Confidence</th></tr></thead>
+          <tbody id="niche-rows"><tr><td colspan="8" class="empty">読み込み中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-column">
+      <section id="learning" class="panel decision-panel">
+        <div class="panel-heading"><div><span>KPI LEARNING</span><h2>判断ルール</h2></div></div>
+        <div class="decision-stack">
+          <div class="decision scale"><b>SCALE</b><p>注文5件以上かつEPCが基準を20%以上上回る</p></div>
+          <div class="decision test"><b>TEST</b><p>クリック30以上、または注文2件以上</p></div>
+          <div class="decision watch"><b>WATCH</b><p>クリック10以上。データ追加を待つ</p></div>
+          <div class="decision pause"><b>PAUSE</b><p>100クリック後もEPCが基準の70%未満</p></div>
+        </div>
+      </section>
+      <section id="studio" class="panel studio-panel">
+        <div class="panel-heading"><div><span>STUDIO LAB</span><h2>検証キュー</h2></div><p id="studio-count">0 experiments</p></div>
+        <div id="studio-list" class="studio-list"><p class="empty">実験データはまだありません。</p></div>
+      </section>
+    </div>
+
+    <section id="actions" class="actions-section">
+      <div class="section-heading compact"><p class="eyebrow"><span></span> DATA ACTIONS</p><h2>実データを流し込む</h2><p>更新操作にはCloudflareへ設定した管理トークンが必要です。トークンはこのタブの一時領域だけに保存されます。</p></div>
+      <div class="action-grid">
+        <article class="action-card token-card">
+          <span>00 / ACCESS</span><h3>管理トークン</h3><label for="admin-token">ADMIN TOKEN</label><input id="admin-token" type="password" autocomplete="off" placeholder="Cloudflareに設定した値"><button id="save-token" class="small-button">このタブで使用</button>
+        </article>
+        <article class="action-card">
+          <span>01 / KPI</span><h3>レポートCSV</h3><p>日付、ニッチ、表示数、クリック数、注文件数、報酬額、再訪数を取り込みます。</p><input id="csv-file" type="file" accept=".csv,text/csv"><button id="import-csv" class="small-button">CSVを取り込む</button>
+        </article>
+        <article class="action-card">
+          <span>02 / MARKET</span><h3>DMM商品同期</h3><p>API IDはWorkerの秘密情報として保存され、ブラウザへ返しません。</p><input id="dmm-keyword" type="text" placeholder="調べるニッチ / キーワード"><button id="sync-dmm" class="small-button">上位100件を同期</button>
+        </article>
+        <article class="action-card">
+          <span>03 / STUDIO</span><h3>実験を記録</h3><form id="studio-form"><input name="title" required placeholder="実験タイトル"><input name="niche" placeholder="ニッチ"><div class="form-grid"><input name="galleryViews" type="number" min="0" placeholder="Views" required><input name="profileVisits" type="number" min="0" placeholder="Profile" required><input name="follows" type="number" min="0" placeholder="Follows" required><input name="productClicks" type="number" min="0" placeholder="Clicks" required></div><label class="check"><input name="complianceOk" type="checkbox"> コンプライアンス確認済み</label><button class="small-button" type="submit">Gateを判定</button></form>
+        </article>
+        <article class="action-card export-card">
+          <span>04 / MEMORY</span><h3>Obsidianへ出力</h3><p>KPI、順位、判断、Studio Gate、確認項目をMarkdownにまとめます。</p><button id="export-obsidian" class="small-button">Markdownをダウンロード</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

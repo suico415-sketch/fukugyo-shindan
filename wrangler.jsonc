@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fanza-affiliate-os",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-08-28",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/policy",
+      "/policy.html",
+      "/api/*",
+      "/go/*",
+      "/robots.txt",
+      "/sitemap.xml"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fanza-affiliate-os-db",
+      "database_id": "b9473ace-dfe8-41f8-905a-6d31bf6ae301",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_NAME": "FANZA Affiliate OS"
+  }
+}

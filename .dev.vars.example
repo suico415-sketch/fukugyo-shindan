@@ -1,0 +1,4 @@
+ADMIN_TOKEN=replace-with-a-long-random-value
+DMM_API_ID=
+DMM_AFFILIATE_ID=
+SITE_URL=http://localhost:8787

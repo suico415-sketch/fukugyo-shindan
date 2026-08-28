@@ -1,0 +1,99 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS niches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  demand REAL NOT NULL DEFAULT 50 CHECK (demand BETWEEN 0 AND 100),
+  intent REAL NOT NULL DEFAULT 50 CHECK (intent BETWEEN 0 AND 100),
+  competition REAL NOT NULL DEFAULT 50 CHECK (competition BETWEEN 0 AND 100),
+  economy REAL NOT NULL DEFAULT 50 CHECK (economy BETWEEN 0 AND 100),
+  revisit REAL NOT NULL DEFAULT 50 CHECK (revisit BETWEEN 0 AND 100),
+  confidence REAL NOT NULL DEFAULT 0 CHECK (confidence BETWEEN 0 AND 1),
+  status TEXT NOT NULL DEFAULT 'EXPLORE',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  niche_id INTEGER REFERENCES niches(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  content_id TEXT,
+  service TEXT,
+  floor TEXT,
+  price REAL NOT NULL DEFAULT 0,
+  affiliate_url TEXT NOT NULL,
+  public_url TEXT,
+  image_url TEXT,
+  review_count INTEGER NOT NULL DEFAULT 0,
+  review_average REAL NOT NULL DEFAULT 0,
+  source_updated_at TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS kpi_daily (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,
+  niche_id INTEGER NOT NULL REFERENCES niches(id) ON DELETE CASCADE,
+  impressions INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  orders INTEGER NOT NULL DEFAULT 0,
+  revenue REAL NOT NULL DEFAULT 0,
+  returning_visits INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL DEFAULT 'manual',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(day, niche_id, source)
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  type TEXT NOT NULL,
+  product_id TEXT REFERENCES products(id) ON DELETE SET NULL,
+  niche_id INTEGER REFERENCES niches(id) ON DELETE SET NULL,
+  referrer TEXT,
+  visitor_hash TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_events_created_at ON events(created_at);
+CREATE INDEX IF NOT EXISTS idx_kpi_day ON kpi_daily(day);
+
+CREATE TABLE IF NOT EXISTS imports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sha256 TEXT NOT NULL UNIQUE,
+  filename TEXT,
+  row_count INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS studio_experiments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  niche_id INTEGER REFERENCES niches(id) ON DELETE SET NULL,
+  gallery_views INTEGER NOT NULL DEFAULT 0,
+  profile_visits INTEGER NOT NULL DEFAULT 0,
+  follows INTEGER NOT NULL DEFAULT 0,
+  product_clicks INTEGER NOT NULL DEFAULT 0,
+  compliance_ok INTEGER NOT NULL DEFAULT 0,
+  decision TEXT NOT NULL DEFAULT 'COLLECT',
+  notes TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  action TEXT NOT NULL,
+  detail TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT OR IGNORE INTO niches
+  (slug, name, demand, intent, competition, economy, revisit, confidence, status)
+VALUES
+  ('beginner-curation', '初心者向けキュレーション', 68, 82, 46, 64, 71, 0.35, 'TEST'),
+  ('value-comparison', 'コスパ比較', 74, 78, 62, 58, 66, 0.28, 'EXPLORE'),
+  ('premium-quality', '高品質・プレミアム', 51, 86, 38, 88, 73, 0.22, 'EXPLORE');

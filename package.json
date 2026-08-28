@@ -1,0 +1,18 @@
+{
+  "name": "fanza-affiliate-os",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FANZA affiliate research, KPI learning and Studio validation dashboard on Cloudflare Workers + D1.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test",
+    "check": "node --check src/worker.js && node --check src/core.js && node --check public/app.js",
+    "db:local": "wrangler d1 migrations apply fanza-affiliate-os-db --local",
+    "db:remote": "wrangler d1 migrations apply fanza-affiliate-os-db --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.127.0"
+  }
+}
